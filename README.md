@@ -28,5 +28,5 @@ The application creates `caloriewise.db` automatically on first launch
 From the repository folder, after installation of the dependencies run:
 
 ```powershell
-.\.venv\Scripts\python.exe -m -unittest discover -v
+.\.venv\Scripts\python.exe -m unittest discover -v
 ```
