@@ -1,12 +1,29 @@
 import sqlite3
 from pathlib import Path
 from contextlib import closing
+import os
+import sys
+from threading import local
 
-DB_PATH = Path(__file__).resolve().parent / "caloriewise.db"
+if getattr(sys,"frozen",False):
+    local_app_data = os.environ.get("LOCALAPPDATA")
+    if local_app_data:
+        data_directory = Path(local_app_data)
+    else:
+        data_directory = Path.home() / "AppData" / "Local"
+        
+    DB_PATH = data_directory / "CalorieWise" / "caloriewise.db"
+else:
+    DB_PATH = Path(__file__).resolve().parent / "caloriewise.db"
+#sys.frozen - app running as a packaged exe, exe starts with its won empty history
+
+#DB_PATH = Path(__file__).resolve().parent / "caloriewise.db"
 
 
 def initialize_database():
     """create the database table if it does not exist"""
+    
+    DB_PATH.parent.mkdir(parents=True, exist_ok=True)
     
     with closing(sqlite3.connect(DB_PATH)) as connection:
         

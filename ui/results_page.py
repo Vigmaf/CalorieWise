@@ -323,6 +323,13 @@ class ResultsPage(ctk.CTkScrollableFrame):
             
             grams = macros[key]
             
+            if grams is None:
+                self.macro_values[key].configure(text="N/A")
+                self.macro_percentages[key].configure(text="--% of calories")
+                self.macro_bars[key].set(0)
+                continue
+            #missing values comes to py as None, block will show N/A and lcear the bar so it cant still show previous calc vals, and move on to the next macro. If grams is num it runs as earlier, 0 is valid
+            
             #PERCENTAGE OF TOTAL DAILY CALORIES
             fraction = (grams * kcal_per_gram) / target_calories
             
